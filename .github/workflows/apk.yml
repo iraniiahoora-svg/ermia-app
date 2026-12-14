@@ -18,9 +18,10 @@ jobs:
       - name: Prepare app
         run: |
           mkdir www
-          cp index.html manifest.json sw.js www/
+          cp index.html manifest.json sw.js share.js www/
+          sed -i 's|</body>|<script src="share.js"></script></body>|' www/index.html
           npm init -y
-          npm i @capacitor/core @capacitor/cli @capacitor/android
+          npm i @capacitor/core @capacitor/cli @capacitor/android @capacitor/share @capacitor/filesystem
           npx cap init Faktor com.ermia.faktor --web-dir www
           npx cap add android
           npx cap sync android
